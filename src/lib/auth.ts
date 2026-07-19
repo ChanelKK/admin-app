@@ -97,9 +97,9 @@ export async function getValidatedAdminSession(): Promise<AdminSession | null> {
       .from("admin_users")
       .select("is_active")
       .eq("id", session.id)
-      .single();
+      .single<{ is_active: boolean }>();
 
-    if (error || !data || !data.is_active) return null;
+    if (error || !data?.is_active) return null;
 
     return session;
   } catch {
